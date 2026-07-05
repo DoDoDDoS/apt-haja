@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: spring-batch-project
+  
+  # H2 Database (개발용)
+  datasource:
+    url: jdbc:h2:mem:batchdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  
+  # Batch 설정
+  batch:
+    job:
+      enabled: true # 애플리케이션 시작 시 자동으로 잡 실행
+      name: sampleJob # 실행할 잡 이름
+    jdbc:
+      initialize-schema: always # 스키마 자동 생성
+
+# 로깅 설정
+logging:
+  level:
+    org.springframework.batch: DEBUG

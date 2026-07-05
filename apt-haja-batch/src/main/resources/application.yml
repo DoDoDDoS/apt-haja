@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: apt-haja-batch
+  
+  # 실제 Master DB 연결 주소
+  datasource:
+    url: jdbc:mysql://master-db.apthaja.com:3306/apthaja_master
+    username: ${DB_USERNAME:apthaja_batch_user}
+    password: ${DB_PASSWORD:change_me_in_production}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  
+  # MyBatis 설정
+  mybatis:
+    mapper-locations: classpath:mapper/**/*.xml
+    configuration:
+      map-underscore-to-camel-case: true
+  
+  # Batch 설정
+  batch:
+    job:
+      enabled: true
+      name: apartmentDataCollectionJob
+    jdbc:
+      initialize-schema: always
+
+# 로깅 설정
+logging:
+  level:
+    com.apthaja: INFO
+    org.springframework.batch: INFO
